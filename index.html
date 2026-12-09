@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c161a">
+  <meta name="description" content="Explora en 3D el gabinete de cocina V5: estructura, despiece, montaje y acabados.">
+  <title>Gabinete V5 | Explorador 3D</title>
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body class="antialiased min-h-screen selection:bg-lime-200 selection:text-slate-900">
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Gabinete V5, ir al inicio"><span class="brand-mark">V5</span><span>GABINETE<span class="brand-sub"> / COCINA</span></span></a>
+    <nav aria-label="Navegación principal" class="nav-links"><a href="#explorar">Explorar</a><a href="#despiece">Despiece</a><a href="#montaje">Montaje</a><a href="#acabado">Acabado</a></nav>
+    <a class="header-cta" href="assets/Gabinete_cocina_V5_plano_y_manual.pdf" download>Descargar plano</a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero section-shell relative">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">DISEÑO CONSTRUCTIVO · VERSIÓN 5.0</p>
+        <h1 class="reveal">Un gabinete de cocina, <em>pieza por pieza.</em></h1>
+        <p class="hero-lead reveal">Explora el mueble de 148 × 85 × 60 cm antes de llevarlo al taller. Gíralo, separa sus componentes y descubre cómo se construye.</p>
+        <div class="hero-actions reveal"><a class="button button-primary" href="#explorar">Explorar modelo 3D</a><a class="button button-ghost" href="#montaje">Ver montaje</a></div>
+        <div class="hero-specs reveal"><div><strong>1480</strong><span>ANCHO / MM</span></div><div><strong>850</strong><span>ALTURA / MM</span></div><div><strong>600</strong><span>FONDO / MM</span></div></div>
+      </div>
+      <div class="hero-image-wrap reveal"><img src="assets/Gabinete_V5_vista_3D_explosionada.png" alt="Vista isométrica explosionada del gabinete de cocina con madera negra, dos repisas y cubierta de acero inoxidable"><div class="image-badge">01 / VISTA DE CONJUNTO</div></div>
+      <div class="scroll-cue">DESLIZA PARA EXPLORAR <span>↓</span></div>
+    </section>
+
+    <section id="explorar" class="explorer-section section-shell">
+      <div class="section-head"><p class="eyebrow">EXPLORADOR INTERACTIVO</p><h2>El diseño cobra <em>volumen.</em></h2><p>Arrastra para girar, usa la rueda para acercarte y selecciona una vista. El modelo es ilustrativo; las cotas definitivas están en el plano descargable.</p></div>
+      <div class="explorer-layout relative">
+        <div class="viewer-panel"><canvas id="cabinet-canvas" role="img" aria-label="Modelo 3D interactivo del gabinete de cocina"></canvas><div class="viewer-overlay"><span class="live-dot"></span> MODELO 3D INTERACTIVO</div><div class="viewer-hint">ARRASTRA · GIRA · ACERCA</div><div id="viewer-fallback" hidden>El modelo 3D no pudo cargarse. Consulta la imagen de conjunto y el plano PDF.</div></div>
+        <div class="control-panel"><div class="control-kicker">CONTROL DE VISTA</div><h3>Observa cada capa</h3><p>Separa las piezas para entender cómo se relacionan la estructura, los paneles y la cubierta.</p><div class="control-stack"><button class="mode-button active" data-mode="assembled" aria-pressed="true"><span>01</span><b>Armado</b><small>Vista completa del gabinete</small></button><button class="mode-button" data-mode="exploded" aria-pressed="false"><span>02</span><b>Despiece</b><small>Componentes separados</small></button><button class="mode-button" data-mode="frame" aria-pressed="false"><span>03</span><b>Estructura</b><small>Marco de pino y repisas</small></button></div><button id="doors-button" class="door-button" aria-pressed="false">Abrir puertas <span>↗</span></button><div class="control-note">Acabado: tinte negro ébano + poliuretano satinado<br>Cubierta: acero inoxidable AISI 304</div></div>
+      </div>
+    </section>
+
+    <section id="despiece" class="materials-section section-shell"><div class="section-head"><p class="eyebrow">MATERIALES Y DESPIECE</p><h2>Una estructura clara.<br><em>Materiales precisos.</em></h2></div><div class="material-grid"><article class="material-card"><div class="material-swatch wood"></div><div><span class="card-index">01 / ESTRUCTURA</span><h3>Pino macizo</h3><p>Cuatro patas de 70 × 70 mm y bastidores de 70 × 40 mm. Los refuerzos sostienen las repisas y la junta de la cubierta.</p><strong>8 barras + 2 polines</strong></div></article><article class="material-card"><div class="material-swatch ply"></div><div><span class="card-index">02 / PANELES</span><h3>Triplay</h3><p>Hojas de 18, 15 y 9 mm para repisas, puertas, laterales y respaldo. El plano incluye nidos de corte para 1220 × 2440 mm.</p><strong>3 hojas comerciales</strong></div></article><article class="material-card"><div class="material-swatch steel"></div><div><span class="card-index">03 / SUPERFICIE</span><h3>Acero inoxidable</h3><p>Lámina AISI 304 de 1.2 mm sobre una base rígida. Salpicadero posterior de 50 mm para el encuentro con el muro.</p><strong>1480 × 600 mm</strong></div></article></div></section>
+
+    <section id="montaje" class="assembly-section section-shell"><div class="section-head"><p class="eyebrow">SECUENCIA DE MONTAJE</p><h2>Del primer corte<br>al <em>último ajuste.</em></h2></div><div class="timeline"><div class="timeline-line"></div><article class="timeline-step"><span>01</span><div><h3>Preparar y escuadrar</h3><p>Mide el espacio real, corta el pino y marca las tres alturas de travesaños. Comprueba diagonales antes de fijar.</p></div></article><article class="timeline-step"><span>02</span><div><h3>Levantar la estructura</h3><p>Arma los laterales, coloca los largueros y añade los refuerzos longitudinales bajo las dos repisas.</p></div></article><article class="timeline-step"><span>03</span><div><h3>Colocar paneles y cubierta</h3><p>Instala repisas, laterales y respaldo; sella cantos. Fija la base superior y la lámina de acero plegada.</p></div></article><article class="timeline-step"><span>04</span><div><h3>Ajustar puertas y nivelar</h3><p>Monta los perfiles, mide el vano y corta las puertas según el herraje real. Coloca topes, niveladores y anclaje al muro.</p></div></article></div></section>
+
+    <section id="acabado" class="finish-section section-shell"><div class="finish-copy"><p class="eyebrow">PROTECCIÓN Y CARÁCTER</p><h2>Negro profundo.<br><em>Veta presente.</em></h2><p>El tinte ébano aporta el color; el barniz de poliuretano satinado protege la madera. Sella ambas caras, cantos y perforaciones, y respeta el curado completo antes del uso.</p><div class="finish-tags"><span>LIJADO 120 → 180</span><span>TINTE NEGRO</span><span>2–3 MANOS DE BARNIZ</span></div></div><div class="finish-visual"><img src="assets/Gabinete_V5_vista_3D_explosionada.png" alt="Detalle visual del acabado negro sobre madera y la cubierta de acero" loading="lazy"></div></section>
+
+    <section class="closing section-shell"><p class="eyebrow">LISTO PARA REVISIÓN DE TALLER</p><h2>Construye con el plano<br><em>en la mano.</em></h2><p>La vista 3D ayuda a comprender el conjunto. Para fabricar, usa el PDF V5 y verifica en sitio las secciones reales, el riel, el plegado del acero, las cargas y el anclaje.</p><a class="button button-primary" href="assets/Gabinete_cocina_V5_plano_y_manual.pdf" download>Descargar manual y planos PDF</a></section>
+  </main>
+  <footer><span>GABINETE / COCINA V5</span><span>Diseño 3D y guía de fabricación · 2026</span><a href="#inicio">Volver arriba ↑</a></footer>
+</body>
+</html>
