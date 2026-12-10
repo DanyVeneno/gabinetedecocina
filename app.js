@@ -12,6 +12,47 @@ let scene, camera, renderer, controls, cabinet;
 const parts = {};
 let currentMode = 'assembled';
 let doorsOpen = false;
+const partInfo = {
+  top: {number:'01', name:'Cubierta inoxidable', description:'Acero inoxidable AISI 304 de 1.2 mm sobre dos bases de triplay de 18 mm. Salpicadero posterior de 50 mm.', anchor:[.30,.88,.18], page:5},
+  frame: {number:'02', name:'Bastidor de pino', description:'Cuatro patas de 70 × 70 mm y largueros, travesaños y refuerzos de 70 × 40 mm. Las secciones se verifican tras el cepillado.', anchor:[-.685,.60,.245], page:6},
+  shelves: {number:'03', name:'Repisas de triplay', description:'Dos repisas de triplay de 18 mm, cada una de 1300 × 420 mm, apoyadas en el bastidor.', anchor:[.15,.484,.18], page:5},
+  sides: {number:'04', name:'Paneles laterales', description:'Dos paneles de triplay de 15 mm, de 780 × 420 mm, colocados entre los postes.', anchor:[.728,.58,.10], page:5},
+  leftDoor: {number:'05', name:'Puertas correderas', description:'Dos blancos orientativos de triplay de 15 mm, de 665 × 530 mm. El corte final depende del riel y del vano instalados.', anchor:[-.32,.46,.31], page:5},
+  tracks: {number:'06', name:'Rieles dobles', description:'Perfiles superior e inferior de 1300 mm, con guías y topes. Confirmar la ficha del herraje antes de mecanizar las puertas.', anchor:[.48,.75,.31], page:7},
+  feet: {number:'07', name:'Niveladores', description:'Cuatro niveladores regulables de 40 mm nominales permiten ajustar el mueble antes del anclaje al muro.', anchor:[-.685,.02,.245], page:7}
+};
+
+function selectPart(key) {
+  const info = partInfo[key];
+  document.querySelector('#part-name').textContent = `${info.number} / ${info.name}`;
+  document.querySelector('#part-description').textContent = info.description;
+  document.querySelector('#part-cut-link').href = `assets/Gabinete_cocina_V6_plano_profesional.pdf#page=${info.page}`;
+  document.querySelectorAll('.part-hotspot').forEach(button => {
+    const active = button.dataset.part === key;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function updateHotspots() {
+  const panel = document.querySelector('.viewer-panel');
+  const width = panel.clientWidth;
+  const height = panel.clientHeight;
+  for (const button of document.querySelectorAll('.part-hotspot')) {
+    const part = parts[button.dataset.part];
+    if (!part || !part.visible) {
+      button.hidden = true;
+      continue;
+    }
+    const point = part.localToWorld(new THREE.Vector3(...partInfo[button.dataset.part].anchor));
+    point.project(camera);
+    const x = (point.x + 1) * width / 2;
+    const y = (1 - point.y) * height / 2;
+    button.hidden = point.z < -1 || point.z > 1 || x < 20 || x > width - 20 || y < 40 || y > height - 40;
+    button.style.left = `${x}px`;
+    button.style.top = `${y}px`;
+  }
+}
 
 function box(parent, w, h, d, x, y, z, material, bevel = false) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
@@ -150,8 +191,10 @@ try {
   const resize=()=>{const width=canvas.clientWidth,height=canvas.clientHeight;camera.aspect=width/height;camera.updateProjectionMatrix();renderer.setSize(width,height,false)};
   new ResizeObserver(resize).observe(canvas);
   resize();
-  renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
+  renderer.setAnimationLoop(()=>{controls.update();updateHotspots();renderer.render(scene,camera)});
   document.querySelectorAll('.mode-button').forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
+  document.querySelectorAll('.part-hotspot').forEach(button=>button.addEventListener('click',()=>selectPart(button.dataset.part)));
+  selectPart('top');
   document.querySelector('#doors-button').addEventListener('click',toggleDoors);
   if (gsap && ScrollTrigger && !prefersReduced) {
     gsap.fromTo(cabinet.rotation,{y:-.25},{y:.2,ease:'none',scrollTrigger:{trigger:'#explorar',start:'top bottom',end:'bottom top',scrub:1}});

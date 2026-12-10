@@ -22,3 +22,16 @@ body{padding-bottom:100px}
 .audio-timeline input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#e6f6c1}
 .audio-timeline span{flex:none;color:#b9ccc4;font-size:11px;font-variant-numeric:tabular-nums}
 @media(max-width:700px){body{padding-bottom:105px}.audio-player{right:18px;bottom:18px;padding:12px 14px}}
+
+/* Globos vinculados a las piezas del modelo isométrico. */
+.part-hotspots{position:absolute;inset:0;pointer-events:none;z-index:3}
+.part-hotspot{position:absolute;display:grid;place-items:center;width:38px;height:38px;transform:translate(-50%,-50%);border:2px solid #f5f7e7;border-radius:50%;background:#c5e57a;color:#102018;box-shadow:0 3px 0 #162326,0 8px 22px rgba(0,0,0,.42);font:700 12px 'Space Grotesk',sans-serif;cursor:pointer;pointer-events:auto;transition:transform .18s,background .18s}
+.part-hotspot:hover,.part-hotspot.active{background:#fff;transform:translate(-50%,-50%) scale(1.14)}
+.part-hotspot[hidden]{display:none!important}
+.part-details{margin-top:24px;padding:20px;border:1px solid #69836d;background:#20352f;border-radius:3px}
+.part-details-kicker{color:#c5e57a;font-size:10px;font-weight:700;letter-spacing:.15em}
+.part-details h4{font:500 22px 'Space Grotesk',sans-serif;margin:10px 0}
+.part-details p{color:#c3d1ca;font-size:13px;line-height:1.6;margin:0 0 14px}
+.part-details a{color:#c5e57a;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.part-details a:hover{color:#fff}
+@media(max-width:700px){.part-hotspot{width:34px;height:34px;font-size:11px}.viewer-hint{font-size:9px;letter-spacing:.08em}}
